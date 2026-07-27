@@ -547,9 +547,9 @@ class LoR(nn.Module):
         task_num = int(task_num)
         out, _ = self._forward_backbone(x, task_num=task_num)
         if onecall:
-            hidden = out[:, -1, :].view(-1, self.residual_channels)
+            hidden = out[:, -1, :].reshape(-1, self.residual_channels)
         else:
-            hidden = out.contiguous().view(-1, self.residual_channels)
+            hidden = out.reshape(-1, self.residual_channels)
         stable_logits = self.task_classifier[task_num](hidden)
         return self._apply_ibc_boundary_head(hidden, stable_logits, task_num)
 
@@ -557,13 +557,13 @@ class LoR(nn.Module):
         task_num = int(task_num)
         out, h_mid = self._forward_backbone(x, task_num=task_num, capture_mid_block=mid_block)
         if onecall:
-            h_final = out[:, -1, :].view(-1, self.residual_channels)
+            h_final = out[:, -1, :].reshape(-1, self.residual_channels)
             if h_mid is not None:
-                h_mid = h_mid[:, -1, :].view(-1, self.residual_channels)
+                h_mid = h_mid[:, -1, :].reshape(-1, self.residual_channels)
         else:
-            h_final = out.contiguous().view(-1, self.residual_channels)
+            h_final = out.reshape(-1, self.residual_channels)
             if h_mid is not None:
-                h_mid = h_mid.contiguous().view(-1, self.residual_channels)
+                h_mid = h_mid.reshape(-1, self.residual_channels)
         stable_logits = self.task_classifier[task_num](h_final)
         stable_logits = self._apply_ibc_boundary_head(h_final, stable_logits, task_num)
         return stable_logits, h_final, h_mid

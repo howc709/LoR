@@ -122,7 +122,7 @@ def main():
             if batch_idx >= usable_micro_batches:
                 break
             inputs = torch.LongTensor(batch_sam[:, :-1]).to(args.device)
-            targets = torch.LongTensor(batch_sam[:, 1:]).to(args.device).view([-1])
+            targets = torch.LongTensor(batch_sam[:, 1:]).reshape(-1).to(args.device)
 
             teacher_top_idx = None
             teacher_prob = None
@@ -189,7 +189,7 @@ def main():
         with torch.no_grad():
             for eval_batch_idx, batch_sam in enumerate(getBatch(valid_set, args.val_batch_size)):
                 inputs = torch.LongTensor(batch_sam[:, :-1]).to(args.device)
-                targets = torch.LongTensor(batch_sam[:, -1]).to(args.device).view([-1])
+                targets = torch.LongTensor(batch_sam[:, -1]).reshape(-1).to(args.device)
                 outputs, _ = forward_logits(args, model, inputs, task_num=0, onecall=True)
                 _, sort_idx_20 = torch.topk(outputs, k=args.top_k + 15, sorted=True)
                 _, sort_idx_5 = torch.topk(outputs, k=args.top_k, sorted=True)
