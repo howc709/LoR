@@ -108,7 +108,7 @@ class InitialBoundaryHead(nn.Module):
 
 
 class ResidualDeltaGatedBlock(nn.Module):
-    """low-rank residual gate around a fixed NextItNet residual block."""
+    """LoR with low-rank residual gating and an optional IBC head."""
 
     def __init__(
         self,
