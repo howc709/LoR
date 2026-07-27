@@ -73,12 +73,13 @@ Inference results are saved as `saved_models/inference_task*.txt`, with logs in 
 
 ## Arguments
 
-The data and output directories can be changed through environment variables:
+The data and output paths can be changed through environment variables:
 
 ```bash
 GPU=0 \
 SEED=0 \
 COLDREC_DIR=./ColdRec \
+INDEX_FILE=./Data/Session/index.csv \
 SAVE_DIR=./saved_models \
 LOG_DIR=./logs \
 bash ttl_train.sh
